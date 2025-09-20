@@ -1,0 +1,106 @@
+/*
+* Replit AI Task: Generate a complete Node.js Express server file (`index.js`) for a PM Internship Recommendation Engine.
+*
+* This server will connect to a Supabase database to fetch internship data and
+* provide personalized internship recommendations based on candidate profiles.
+* It will also serve static frontend files.
+*
+* Current State:
+* - Node.js Repl named `pm-internship-recommender-ai` is created.
+* - Supabase URL and ANON_KEY are set in Replit Secrets (SUPABASE_URL, SUPABASE_ANON_KEY).
+* - Necessary npm packages (`express`, `@supabase/supabase-js`, `cors`) are installed.
+* - This file (`index.js`) is currently empty.
+*
+* **Instructions for AI:**
+* Please generate the full JavaScript code for `index.js` (our server file) based on the following detailed requirements.
+* Do not include any additional comments or explanations outside of the code block itself, just the functional server code.
+*
+* **Core Requirements for `index.js` (the server file):**
+*
+* 1.  **Imports:**
+*     - Import `express` for the web server framework.
+*     - Import `cors` for handling Cross-Origin Resource Sharing.
+*     - Import `@supabase/supabase-js` for database interaction.
+*     - Import `path` module, which is built into Node.js, to help serve static files.
+*
+* 2.  **Supabase Client Initialization:**
+*     - Create and initialize a Supabase client instance.
+*     - Use `process.env.SUPABASE_URL` and `process.env.SUPABASE_ANON_KEY` to securely connect.
+*
+* 3.  **Express Application Setup:**
+*     - Create an instance of the Express application: `const app = express();`.
+*
+* 4.  **Middleware Configuration:**
+*     - **CORS:** Enable CORS for all origins (`app.use(cors());`) to allow your frontend to communicate.
+*     - **JSON Body Parser:** Enable Express to parse JSON request bodies (`app.use(express.json());`).
+*     - **Static Files Serving:** Configure Express to serve static files (HTML, CSS, JS for the frontend) from a directory named `public` located in the root of the Replit project. Use `path.join(__dirname, 'public')`.
+*
+* 5.  **Root Endpoint (`GET /`):**
+*     - Create a simple GET request handler for the root path `/`.
+*     - It should respond with a JSON object: `{ message: 'PM Internship Recommender Backend is running and ready for frontend!' }`.
+*
+* 6.  **Recommendation Endpoint (`POST /recommend`):**
+*     - This is the main API endpoint for generating internship recommendations.
+*     - **Request Body Expectation:** It should expect a JSON payload with these fields:
+*       ```json
+*       {
+*         "education_level": "string",         // e.g., 'High School', 'Undergraduate', 'Postgraduate', 'Any'
+*         "skills": "string",                  // comma-separated, e.g., 'Communication,Basic Computer Skills,Python'
+*         "sector_interests": "string",        // comma-separated, e.g., 'Rural Development,Technology'
+*         "location_preference": "string",     // e.g., 'Rural Areas - Maharashtra', 'Remote', 'Bangalore'
+*         "digital_literacy_level": "string",  // 'Low', 'Medium', 'High'
+*         "first_generation_learner": "boolean" // true/false
+*       }
+*       ```
+*     - **Inside the `POST /recommend` handler:**
+*       a.  **Input Parsing and Normalization:**
+*           - Convert `skills` and `sector_interests` from comma-separated strings into arrays of strings.
+*           - For *all* input values (skills, sectors, location, education, digital literacy), convert them to **lowercase** and `trim()` whitespace to ensure case-insensitive matching.
+*           - If `first_generation_learner` is `true`, internally add a `target_audience_keyword` of `'first-generation'` to a candidate keywords list for matching.
+*           - If `digital_literacy_level` is `'low'`, internally add `'low-digital-literacy'` to the candidate keywords.
+*           - Infer 'rural-youth', 'tribal-youth', 'urban-slum-youth' from `location_preference` if applicable, and add to candidate keywords.
+*
+*       b.  **Fetch All Internships:**
+*           - Retrieve all records (`.select('*')`) from the `internships` table in Supabase.
+*           - Implement robust `try-catch` error handling for the Supabase call. If an error occurs, send a 500 status code with an appropriate error message.
+*
+*       c.  **Rule-Based Matching and Scoring Algorithm (Detailed Scoring Logic):**
+*           - **Initialize `score`:** Each internship should start with a `score` of 0.
+*           - **Helper Function `checkMatch(candidateItems, internshipItems)`:** Create a utility function that takes two inputs (each can be a string or an array of strings). It should return `true` if any string in `candidateItems` (case-insensitive, trimmed) is found within `internshipItems` (case-insensitive, trimmed). This will simplify matching arrays against arrays or strings against arrays.
+*           - **Scoring Weights (Prioritize Problem Statement Relevance):**
+*             - **Weight 5 (Critical Match - Target Audience Keywords):**
+*               - If `first_generation_learner` is true AND internship's `target_audience_keywords` includes `'first-generation'`, add **5 points**.
+*               - If `digital_literacy_level` is 'low' AND internship's `target_audience_keywords` includes `'low-digital-literacy'`, add **5 points**.
+*               - If candidate's location preference implies a rural/tribal/urban-slum context (e.g., contains 'rural areas', 'tribal district', 'urban slum') AND internship's `target_audience_keywords` includes corresponding tags (`'rural-youth'`, `'tribal-youth'`, `'urban-slum-youth'`), add **4 points**.
+*             - **Weight 4 (Education Level Match):**
+*               - If `candidate.education_level` exactly matches `internship.education_level_min` (case-insensitive), add **4 points**.
+*               - If `internship.education_level_min` is 'any', add **2 points**.
+*               - Define a simple hierarchy for education (e.g., `any < high school < undergraduate < postgraduate`). If candidate's `education_level` is *higher* than `internship.education_level_min`, add **1 point**.
+*             - **Weight 3.5 (Location Preference Match):**
+*               - If `candidate.location_preference` is 'remote' AND `internship.location` includes 'remote' (case-insensitive), add **3.5 points**.
+*               - If `candidate.location_preference` is a case-insensitive substring of `internship.location` (e.g., 'Nagpur' for 'Nagpur, MH'), add **3.5 points**.
+*               - If `internship.location` is a broad area (e.g., 'Rural Areas - Maharashtra') and `candidate.location_preference` is a general state/area match (e.g., 'Maharashtra' or 'Rural Areas'), add **2 points**.
+*             - **Weight 3 (Sector Interests Match):**
+*               - For each `candidate_sector_interest` found in `internship.sector` array (using `checkMatch`), add **3 points**.
+*             - **Weight 2.5 (Required Skills Match):**
+*               - For each `candidate_skill` found in `internship.required_skills` array (using `checkMatch`), add **2.5 points**.
+*             - **Bonus 1 (General Relevance):** If `internship.target_audience_keywords` includes `'general'`, add **1 point**.
+*             - **Bonus 0.5 (Common Foundational Skills):** If candidate skills include 'basic computer skills' (or 'communication') AND `internship.required_skills` includes it, add **0.5 points**. This is a specific boost for low-digital-literacy users.
+*
+*       d.  **Filter, Sort, and Limit Results:**
+*           - Filter out all internships with a `score` of `0` or less.
+*           - Sort the remaining internships by their `score` in **descending** order.
+*           - Select only the **top 5 recommendations** (or fewer if less than 5 scored positively).
+*
+*       e.  **Response Handling:**
+*           - Send a 200 OK status with a JSON array of the recommended internships.
+*           - Each recommended internship object should contain: `id`, `title`, `company`, `short_description`, `location`, `stipend`, `apply_link`, and the `score` (for debugging/display if needed).
+*           - Implement a `catch` block for errors during the recommendation logic, sending a 500 error response.
+*
+* 7.  **Server Listening:**
+*     - The Express server should listen on the port specified by `process.env.PORT` or default to `3000`.
+*     - Log a confirmation message to the console that the server has started and on which port.
+*
+*
+* Please provide the complete, runnable JavaScript code for `index.js` below, adhering to all these instructions precisely.
+*/
