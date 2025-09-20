@@ -245,6 +245,8 @@ app.post('/recommend', async (req, res) => {
         short_description: internship.short_description,
         location: internship.location,
         stipend: internship.stipend,
+        duration: internship.duration,
+        education_level_min: internship.education_level_min,
         apply_link: internship.apply_link,
         score: internship.score
       }));
