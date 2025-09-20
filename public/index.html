@@ -1,84 +1,123 @@
-<!--
-* Replit AI Task: Generate a complete HTML file (`public/index.html`) for the PM Internship Recommender Frontend.
-*
-* Goal: Create a user-friendly, mobile-first web page with a form for candidate input and a designated area for displaying internship recommendations.
-*
-* Current State:
-* - `public` folder exists.
-* - This file (`public/index.html`) is currently empty.
-* - The backend server is running and configured to serve static files from `public`.
-*
-* **Instructions for AI:**
-* Please generate the full HTML code for `public/index.html` based on the following detailed requirements.
-* Do not include any additional comments or explanations outside of the code block itself, just the functional HTML code.
-*
-* **Core Requirements for `public/index.html`:**
-*
-* 1.  **Basic HTML Structure:**
-*     - Include `<!DOCTYPE html>`, `<html>`, `<head>`, and `<body>` tags.
-*     - Set `lang="en"` for the `<html>` tag.
-*
-* 2.  **Head Section:**
-*     - `meta charset="UTF-8"`.
-*     - `meta name="viewport" content="width=device-width, initial-scale=1.0"` for mobile responsiveness.
-*     - `title`: "PM Internship Finder".
-*     - **Tailwind CSS CDN:** Link to the latest Tailwind CSS CDN (`<script src="https://cdn.tailwindcss.com"></script>`). This makes styling extremely fast.
-*     - **Font Awesome CDN:** Link to the latest Font Awesome CDN (`<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">`). We'll use icons for visual cues.
-*
-* 3.  **Body Section (Use Tailwind CSS classes extensively for styling):**
-*     - Apply global body styling for a clean look: `class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col items-center"`
-*     - **Main Container:** A `div` to hold all content, centered and constrained for readability:
-*       `class="max-w-4xl mx-auto p-4 md:p-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg mt-8 mb-8 w-full"`
-*
-*     - **Header:**
-*       - An `h1` with the title: "PM Internship Finder: Your Personalized Path to Opportunity".
-*       - Apply styling: `class="text-3xl md:text-4xl font-bold text-center mb-8 text-indigo-700 dark:text-indigo-400"`
-*
-*     - **Candidate Input Form (`<form id="recommendation-form" class="space-y-6">`):**
-*       - Use `<section>` elements or `div`s with clear `h2` headings to group related inputs (e.g., "About You", "Your Interests").
-*       - Each input field should be wrapped in a `div` with `class="mb-4"` for spacing.
-*       - Use clear `<label>` tags for accessibility and user guidance.
-*       - Apply Tailwind classes for inputs (`w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500`) and labels.
-*
-*       - **Section: "About You"**
-*         - **Education Level:**
-*           - Label: `Education Level`
-*           - `<select>` element with `id="education_level"` and `name="education_level"`.
-*           - Options: `Any`, `High School`, `Undergraduate`, `Postgraduate`.
-*         - **First-Generation Learner:**
-*           - Label: `Are you a first-generation learner?`
-*           - Radio buttons (`<input type="radio">`) with `name="first_generation_learner"`.
-*           - Options: `Yes` (value `true`), `No` (value `false`). Default `No` checked.
-*           - Use `flex items-center space-x-4` for horizontal alignment.
-*         - **Digital Literacy Level:**
-*           - Label: `Digital Literacy Level`
-*           - `<select>` element with `id="digital_literacy_level"` and `name="digital_literacy_level"`.
-*           - Options: `Low`, `Medium`, `High`. Default `Medium`.
-*
-*       - **Section: "Your Interests"**
-*         - **Skills:**
-*           - Label: `Your Skills`
-*           - `<input type="text">` with `id="skills"` and `name="skills"`.
-*           - Placeholder: `e.g., Communication, Basic Computer Skills, Python`.
-*         - **Sector Interests:**
-*           - Label: `Sector Interests`
-*           - `<input type="text">` with `id="sector_interests"` and `name="sector_interests"`.
-*           - Placeholder: `e.g., Rural Development, Technology, Healthcare`.
-*         - **Location Preference:**
-*           - Label: `Location Preference`
-*           - `<input type="text">` with `id="location_preference"` and `name="location_preference"`.
-*           - Placeholder: `e.g., Remote, Nagpur, Tribal Area`.
-*
-*       - **Submit Button:**
-*         - `<button type="submit" id="submit-button">` with text "Find My Internships".
-*         - Apply strong styling: `class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-md transition duration-300 ease-in-out"`
-*
-*     - **Recommendations Output Area:**
-*       - An empty `div` with `id="recommendations-output"`.
-*       - Initially, it can contain a placeholder message like `<p class="text-center text-gray-500 mt-8">Enter your details above to find personalized internships.</p>`
-*
-* 4.  **JavaScript Link:**
-*     - Link to `public/script.js` (our JavaScript file) just before the closing `</body>` tag: `<script src="script.js"></script>`.
-*
-* Implement the HTML directly below this comment block.
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Internship Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col items-center">
+    <div class="max-w-4xl mx-auto p-4 md:p-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg mt-8 mb-8 w-full">
+        
+        <!-- Header -->
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-8 text-indigo-700 dark:text-indigo-400">
+            PM Internship Finder: Your Personalized Path to Opportunity
+        </h1>
+
+        <!-- Candidate Input Form -->
+        <form id="recommendation-form" class="space-y-6">
+            
+            <!-- Section: About You -->
+            <section>
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-200">About You</h2>
+                
+                <!-- Education Level -->
+                <div class="mb-4">
+                    <label for="education_level" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Education Level
+                    </label>
+                    <select id="education_level" name="education_level" 
+                            class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="Any">Any</option>
+                        <option value="High School">High School</option>
+                        <option value="Undergraduate">Undergraduate</option>
+                        <option value="Postgraduate">Postgraduate</option>
+                    </select>
+                </div>
+
+                <!-- First-Generation Learner -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Are you a first-generation learner?
+                    </label>
+                    <div class="flex items-center space-x-4">
+                        <label class="flex items-center">
+                            <input type="radio" id="first_generation_learner_yes" name="first_generation_learner" value="true" 
+                                   class="mr-2 text-indigo-600 focus:ring-indigo-500">
+                            <span class="text-gray-700 dark:text-gray-300">Yes</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" id="first_generation_learner_no" name="first_generation_learner" value="false" checked
+                                   class="mr-2 text-indigo-600 focus:ring-indigo-500">
+                            <span class="text-gray-700 dark:text-gray-300">No</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Digital Literacy Level -->
+                <div class="mb-4">
+                    <label for="digital_literacy_level" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Digital Literacy Level
+                    </label>
+                    <select id="digital_literacy_level" name="digital_literacy_level"
+                            class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Section: Your Interests -->
+            <section>
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-200">Your Interests</h2>
+                
+                <!-- Skills -->
+                <div class="mb-4">
+                    <label for="skills" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Your Skills
+                    </label>
+                    <input type="text" id="skills" name="skills"
+                           placeholder="e.g., Communication, Basic Computer Skills, Python"
+                           class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <!-- Sector Interests -->
+                <div class="mb-4">
+                    <label for="sector_interests" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Sector Interests
+                    </label>
+                    <input type="text" id="sector_interests" name="sector_interests"
+                           placeholder="e.g., Rural Development, Technology, Healthcare"
+                           class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <!-- Location Preference -->
+                <div class="mb-4">
+                    <label for="location_preference" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Location Preference
+                    </label>
+                    <input type="text" id="location_preference" name="location_preference"
+                           placeholder="e.g., Remote, Nagpur, Tribal Area"
+                           class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+            </section>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submit-button" 
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-md transition duration-300 ease-in-out">
+                Find My Internships
+            </button>
+        </form>
+
+        <!-- Recommendations Output Area -->
+        <div id="recommendations-output">
+            <p class="text-center text-gray-500 mt-8">Enter your details above to find personalized internships.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>

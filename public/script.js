@@ -6,9 +6,8 @@ const recommendationsOutput = document.getElementById("recommendations-output");
 const submitButton = document.getElementById("submit-button");
 
 // 2. Backend API URL Constant
-// IMPORTANT: REPLACE 'YOUR_ACTUAL_REPLIT_BACKEND_URL_HERE' with your actual running Replit backend URL.
-// Example: 'https://pm-internship-recommender-ai--priyanshu-chippa.repl.co:5000/recommend'
-const BACKEND_API_URL = "YOUR_ACTUAL_REPLIT_BACKEND_URL_HERE/recommend";
+// Using relative URL since frontend and backend are served from same domain
+const BACKEND_API_URL = "/recommend";
 
 // 3. Form Submission Event Listener
 recommendationForm.addEventListener("submit", async (event) => {
