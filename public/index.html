@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PM Internship Finder</title>
+    <title>PM Internship Recommender</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
@@ -12,8 +12,11 @@
         
         <!-- Header -->
         <h1 class="text-3xl md:text-4xl font-bold text-center mb-8 text-indigo-700 dark:text-indigo-400">
-            PM Internship Finder: Your Personalized Path to Opportunity
+            PM Internship Recommender
         </h1>
+        <p class="text-center text-gray-600 dark:text-gray-400 mb-8 text-lg">
+            Get personalized internship recommendations based on your profile and interests
+        </p>
 
         <!-- Candidate Input Form -->
         <form id="recommendation-form" class="space-y-6">
@@ -76,44 +79,86 @@
                 <!-- Skills -->
                 <div class="mb-4">
                     <label for="skills" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Your Skills
+                        <i class="fas fa-cogs mr-2"></i>Your Skills (Select multiple)
                     </label>
-                    <input type="text" id="skills" name="skills"
-                           placeholder="e.g., Communication, Basic Computer Skills, Python"
-                           class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                    <select id="skills" name="skills" multiple size="4"
+                            class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="Communication">Communication</option>
+                        <option value="Basic Computer Skills">Basic Computer Skills</option>
+                        <option value="Local Language Fluency">Local Language Fluency</option>
+                        <option value="Data Entry">Data Entry</option>
+                        <option value="Community Engagement">Community Engagement</option>
+                        <option value="Health Awareness">Health Awareness</option>
+                        <option value="Basic Accounting">Basic Accounting</option>
+                        <option value="Physical Fitness">Physical Fitness</option>
+                        <option value="Teamwork">Teamwork</option>
+                        <option value="Mentoring">Mentoring</option>
+                        <option value="Patience">Patience</option>
+                        <option value="Literacy Promotion">Literacy Promotion</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Hold Ctrl (or Cmd) to select multiple skills</p>
                 </div>
 
                 <!-- Sector Interests -->
                 <div class="mb-4">
                     <label for="sector_interests" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Sector Interests
+                        <i class="fas fa-industry mr-2"></i>Sector Interests (Select multiple)
                     </label>
-                    <input type="text" id="sector_interests" name="sector_interests"
-                           placeholder="e.g., Rural Development, Technology, Healthcare"
-                           class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                    <select id="sector_interests" name="sector_interests" multiple size="4"
+                            class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Social Work">Social Work</option>
+                        <option value="Government Services">Government Services</option>
+                        <option value="Environmental Conservation">Environmental Conservation</option>
+                        <option value="Rural Development">Rural Development</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Education">Education</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Women Empowerment">Women Empowerment</option>
+                        <option value="Youth Development">Youth Development</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Hold Ctrl (or Cmd) to select multiple sectors</p>
                 </div>
 
                 <!-- Location Preference -->
                 <div class="mb-4">
                     <label for="location_preference" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Location Preference
+                        <i class="fas fa-map-marker-alt mr-2"></i>Location Preference
                     </label>
-                    <input type="text" id="location_preference" name="location_preference"
-                           placeholder="e.g., Remote, Nagpur, Tribal Area"
-                           class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                    <select id="location_preference" name="location_preference"
+                            class="w-full p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="">Any Location</option>
+                        <option value="Remote">Remote Work</option>
+                        <option value="Rural Areas">Rural Areas</option>
+                        <option value="Tribal District">Tribal Districts</option>
+                        <option value="Urban Slums">Urban Slums</option>
+                        <option value="Tier-3 Town">Tier-3 Towns</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                    </select>
                 </div>
             </section>
 
             <!-- Submit Button -->
             <button type="submit" id="submit-button" 
-                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-md transition duration-300 ease-in-out">
-                Find My Internships
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-md transition duration-300 ease-in-out transform hover:scale-105">
+                <i class="fas fa-search mr-2"></i>Get My Recommendations
             </button>
         </form>
 
         <!-- Recommendations Output Area -->
         <div id="recommendations-output">
-            <p class="text-center text-gray-500 mt-8">Enter your details above to find personalized internships.</p>
+            <div class="text-center mt-8 p-6 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <i class="fas fa-lightbulb text-4xl text-yellow-500 mb-4"></i>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">Ready to discover your perfect internship match?</p>
+                <p class="text-gray-500 dark:text-gray-500 text-sm mt-2">Fill in your details above and we'll recommend the best internships for you!</p>
+            </div>
         </div>
     </div>
 

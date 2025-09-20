@@ -31,9 +31,16 @@ recommendationForm.addEventListener("submit", async (event) => {
         const digital_literacy_level = document.getElementById(
             "digital_literacy_level",
         ).value;
-        const skills = document.getElementById("skills").value;
-        const sector_interests =
-            document.getElementById("sector_interests").value;
+        
+        // Get selected values from multi-select dropdowns
+        const skillsSelect = document.getElementById("skills");
+        const selectedSkills = Array.from(skillsSelect.selectedOptions).map(option => option.value);
+        const skills = selectedSkills.join(",");
+        
+        const sectorSelect = document.getElementById("sector_interests");
+        const selectedSectors = Array.from(sectorSelect.selectedOptions).map(option => option.value);
+        const sector_interests = selectedSectors.join(",");
+        
         const location_preference = document.getElementById(
             "location_preference",
         ).value;
