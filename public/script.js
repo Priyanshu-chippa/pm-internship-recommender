@@ -62,6 +62,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadTranslations('en');
     await loadTranslations('hi');
     
+    // Apply initial English translations
+    applyTranslations('en');
+    
     // Language selector event
     languageSelector.addEventListener('change', (e) => {
         switchLanguage(e.target.value);
@@ -177,7 +180,7 @@ recommendationForm.addEventListener("submit", async (event) => {
                 
                 card.innerHTML = `
                     <div class="absolute top-4 right-4 ${scoreColor} text-white text-xs font-bold px-3 py-1 rounded-full">
-                        ${Math.round(internship.score)}% Match
+                        <span data-i18n="matchScore">Match Score</span>: ${Math.round(internship.score)}
                     </div>
                     
                     <div class="mb-4">

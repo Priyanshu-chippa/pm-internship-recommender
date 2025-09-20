@@ -21,37 +21,6 @@ app.get('/', (req, res) => {
   res.json({ message: 'PM Internship Recommender Backend is running and ready for frontend!' });
 });
 
-// Debug endpoint to check database
-app.get('/debug/tables', async (req, res) => {
-  try {
-    // Check if internships table exists and get sample data
-    const { data: internships, error } = await supabase
-      .from('interships')
-      .select('*')
-      .limit(5);
-
-    if (error) {
-      return res.json({ 
-        error: error.message,
-        details: error,
-        message: 'Table might not exist or has permission issues'
-      });
-    }
-
-    res.json({
-      tableExists: true,
-      recordCount: internships?.length || 0,
-      sampleData: internships || [],
-      message: 'Database connection successful'
-    });
-
-  } catch (error) {
-    res.json({
-      error: error.message,
-      message: 'Database connection failed'
-    });
-  }
-});
 
 // Helper function to check if any item in candidateItems matches any item in internshipItems
 function checkMatch(candidateItems, internshipItems) {
@@ -112,7 +81,7 @@ app.post('/recommend', async (req, res) => {
 
     // Fetch all internships from Supabase
     const { data: internships, error } = await supabase
-      .from('interships')
+      .from('internships')
       .select('*');
 
     if (error) {
